@@ -10,6 +10,9 @@ Use this file when the user needs orientation across the full Roots stack.
 - Trellis: Provisioning and deployment automation for Bedrock-based sites.
 - `@roots/vite-plugin`: WordPress-aware Vite integration used heavily by Sage.
 - `roots/wp-config`: the configuration layer Bedrock uses behind `Config::define(...)`.
+- WP Packages and related distribution tooling: Composer-delivered WordPress packages such as `roots/wordpress-full`, generated with `roots/wordpress-packager`.
+- Trellis operational tooling: `roots/trellis-cli` and `roots/setup-trellis-cli`.
+- Shared support utilities and extension packages: `roots/support` and first-party Acorn add-ons.
 
 ## Common Stack Shape
 
@@ -31,6 +34,8 @@ Use this file when the user needs orientation across the full Roots stack.
 - Sage answers: “How is the theme built and rendered?”
 - Acorn answers: “How do I use Laravel-style application patterns in WordPress?”
 - Trellis answers: “How do I provision and deploy this stack safely?”
+- WP Packages answer: “How is WordPress itself distributed through Composer?”
+- Trellis tooling and extension packages answer: “How do I operate or extend the stack without reinventing package patterns?”
 
 ## Typical User Requests
 

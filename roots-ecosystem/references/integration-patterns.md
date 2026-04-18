@@ -17,6 +17,8 @@ This is the default mental model for most full-stack Roots projects.
 - Theme templates, assets, and theme-specific presentation code -> Sage
 - Application container, providers, routing, and framework abstractions -> Acorn
 - Servers, releases, deploy hooks, and rollback process -> Trellis
+- WordPress distribution packages and Composer delivery mechanics -> WP Packages / packaging layer
+- CI automation for Trellis deploys -> Trellis CLI and `setup-trellis-cli`
 
 ## Common Cross-Layer Flows
 
@@ -37,10 +39,21 @@ This is the default mental model for most full-stack Roots projects.
 - Composer install is part of the deploy lifecycle.
 - Production environment variables must align with Bedrock config expectations.
 
+### Bedrock + WP Packages
+
+- Bedrock consumes Composer-managed WordPress dependencies.
+- WP Packages provides the packaging/distribution side of that model.
+- Keep package-distribution questions separate from project-configuration questions.
+
 ### Sage + Trellis
 
 - Use Trellis hooks when the theme needs a production asset build.
 - Keep the build recipe explicit and reproducible.
+
+### Trellis + GitHub Actions
+
+- `setup-trellis-cli` is the normal automation bridge into GitHub Actions.
+- The workflow should preserve the same Trellis mental model as local CLI usage rather than inventing a parallel deploy path.
 
 ## Decision Heuristics
 
@@ -48,3 +61,5 @@ This is the default mental model for most full-stack Roots projects.
 - If the change affects `resources/views/`, `app/View/`, or `vite.config.js`, start with Sage.
 - If the change affects providers, routes, middleware, or `wp acorn`, start with Acorn.
 - If the change affects release steps, servers, hooks, or the `trellis` command, start with Trellis.
+- If the change affects WordPress package delivery, private Composer sources, or patches, start with `packaging-and-distribution.md`.
+- If the change affects Acorn add-on packages, start with `acorn-extensions.md`.

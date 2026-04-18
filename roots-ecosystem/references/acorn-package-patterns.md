@@ -13,6 +13,8 @@ This file summarizes patterns visible in Roots packages such as:
 - `acorn-llms-txt`
 - `acorn-ai`
 
+For package selection and package-specific “what does this add?” questions, read [acorn-extensions.md](acorn-extensions.md) first. This file is about implementation shape, not feature discovery.
+
 ## Service Provider Pattern
 
 Typical package providers are small and focused:
@@ -64,3 +66,4 @@ Packages that expose UI or render helpers may:
 - Add config only when consumers need to tune behavior.
 - Add commands only when they provide operational value.
 - Prefer composable services behind the provider rather than putting full feature logic inside the provider itself.
+- Use an Acorn package template and Composer path repositories when turning one-off site logic into a reusable package.
