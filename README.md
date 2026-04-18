@@ -4,6 +4,22 @@ Portable skill package for working on the [Roots](https://roots.io/) WordPress e
 
 This repository contains the source skill folder and the packaged `.skill` artifact for a Roots-focused implementation guide. The skill is designed for progressive disclosure: the main `SKILL.md` acts as a router, while focused references and playbooks are loaded only when needed.
 
+## Release Status
+
+- Current version: `v2.0.0`
+- Release type: publication-ready repository state
+- Packaged artifact: `dist/roots-ecosystem.skill`
+
+This version is intended to be uploaded to GitHub as a shareable snapshot of the skill source and its generated distributable package.
+
+## What Changed In `v2.0.0`
+
+- Expanded the skill from a core-only Roots guide to a broader ecosystem guide
+- Added source traceability and explicit coverage mapping
+- Added non-core references for packaging/distribution, tooling/CI, and Acorn extensions
+- Added package-specific deep dives for Roots non-core packages
+- Added human-facing repository documentation in this `README.md`
+
 ## What This Repository Contains
 
 - `roots-ecosystem/`
@@ -30,6 +46,20 @@ It covers:
 - First-party Acorn extension packages
 
 It is an implementation-oriented skill, not a generic WordPress handbook.
+
+## Release Scope
+
+This release is designed to be useful for:
+
+- agents implementing features in Bedrock, Sage, Acorn, and Trellis projects
+- agents needing package-level guidance for Roots ecosystem extensions
+- maintainers who want a documented, distributable `.skill` package instead of an internal-only working tree
+
+This release is not intended to be:
+
+- a full replacement for reading Roots source code in edge cases
+- a generic WordPress reference
+- an exhaustive tutorial for every Laravel feature
 
 ## Coverage Model
 
@@ -158,6 +188,17 @@ The expected output is:
 - validation success
 - a regenerated `dist/roots-ecosystem.skill`
 
+Latest verified command for this release:
+
+```bash
+python3 /Users/aitor/.agents/skills/skill-creator/scripts/package_skill.py roots-ecosystem ./dist
+```
+
+Latest verified result:
+
+- skill validation passed
+- `dist/roots-ecosystem.skill` regenerated successfully
+
 ## Development Workflow
 
 Typical maintenance flow for this repo:
@@ -166,6 +207,28 @@ Typical maintenance flow for this repo:
 2. Keep the router short and move detailed knowledge into `references/`
 3. Re-run packaging validation
 4. Commit both the source skill and the packaged artifact if the artifact changed
+
+## Publishing To GitHub
+
+Suggested publish flow:
+
+1. Ensure the working tree is clean
+2. Push the branch
+3. Push the release tag
+4. Create a GitHub release if desired
+
+Example commands:
+
+```bash
+git push origin main
+git push origin v2.0.0
+```
+
+Optional GitHub release notes can be based on:
+
+- expanded ecosystem coverage
+- package-specific deep dives
+- publication-ready README and packaged artifact
 
 ## Design Constraints
 
@@ -181,3 +244,11 @@ If you want to understand the current scope fastest, read these in order:
 2. `roots-ecosystem/references/source-coverage.md`
 3. `roots-ecosystem/references/ecosystem-map.md`
 4. The specific subsystem or package reference you need
+
+## Repository Deliverables
+
+At this release point, the repository ships:
+
+- source skill package in `roots-ecosystem/`
+- packaged distributable artifact in `dist/roots-ecosystem.skill`
+- maintenance and release documentation in `README.md`
